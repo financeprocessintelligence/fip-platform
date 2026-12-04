@@ -35,8 +35,8 @@ export async function POST(request: NextRequest) {
       }],
     })
 
-    const content = message.content[0]
-    if (content.type !== 'text') throw new Error('Unexpected response type')
+    const content = message.content.find(b => b.type === 'text')
+    if (!content || content.type !== 'text') throw new Error('Unexpected response type')
 
     const cleaned = content.text.replace(/```json|```/g, '').trim()
     let insights
