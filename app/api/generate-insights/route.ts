@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     const l2NarrativesTemplate = '{' + l2Results.map((r: {code: string}) => `"${r.code}":"text"`).join(',') + '}'
 
     const message = await client.messages.create({
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-5-5',
       max_tokens: 8000,
       messages: [{
         role: 'user',

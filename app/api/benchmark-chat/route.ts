@@ -15,7 +15,7 @@ Overall score: ${overallScore}.
 Benchmarks are derived from Arpero's proprietary Finance Maturity Index, combining primary research across 200+ Finance functions. Answer questions about their benchmark results concisely and helpfully. Be specific and actionable.`
 
     const response = await client.messages.create({
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-5-5',
       max_tokens: 1000,
       system: context,
       messages: messages
